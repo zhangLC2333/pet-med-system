@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/${MYSQL_DB:pet_clinic}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+        dialect: org.hibernate.dialect.MySQLDialect
+  servlet:
+    multipart:
+      max-file-size: ${MAX_FILE_SIZE:512MB}
+      max-request-size: ${MAX_REQUEST_SIZE:512MB}
+
+app:
+  storage-dir: ${STORAGE_DIR:../storage}
+  yolo:
+    model-path: ${YOLO_MODEL_PATH:D:/新桌面/model/oxford-iiit-pet/runs/yolov8_pet/weights/best.pt}
+    device: ${YOLO_DEVICE:}
+    models: ${YOLO_MODELS:}
+    model-dir: ${YOLO_MODEL_DIR:}
+    python-executable: ${YOLO_PYTHON:D:/Anaconda3/envs/py312/python.exe}
+    script-path: ${YOLO_SCRIPT_PATH:scripts/yolo_bridge.py}
